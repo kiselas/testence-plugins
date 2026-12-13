@@ -1,0 +1,44 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "testence-skills",
+  "version": "0.1.29",
+  "description": "Plan and write Python browser tests with pytest and Playwright, investigate failures using Testence evidence and propose repairs that preserve the original checks.",
+  "author": {
+    "name": "kiselas",
+    "url": "https://github.com/kiselas"
+  },
+  "homepage": "https://github.com/kiselas/testence",
+  "repository": "https://github.com/kiselas/testence-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "testence",
+    "pytest",
+    "playwright",
+    "python",
+    "browser-testing",
+    "test-automation",
+    "failure-analysis"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Testence",
+        "shortDescription": "Plan and debug browser tests",
+        "longDescription": "For Python teams using pytest and Playwright. Turn a requirement into test scenarios, author tests with independent checks, investigate failures from sanitized evidence, or propose a repair that preserves the expected outcome. Planning works from a description. Running tests needs a trusted project, Python, Testence and Chromium. Review changes and use only systems you have permission to test.",
+        "developerName": "kiselas",
+        "category": "Developer Tools",
+        "capabilities": [],
+        "websiteURL": "https://github.com/kiselas/testence",
+        "supportURL": "https://github.com/kiselas/testence-plugins/issues",
+        "defaultPrompt": [
+          "Plan a browser test that confirms a saved profile persists through a fresh API read.",
+          "Turn an approved Testence plan into a pytest test with Playwright.",
+          "Review a sanitized Testence failure pack and explain which claim failed."
+        ],
+        "logo": "./assets/testence.svg",
+        "composerIcon": "./assets/testence.svg",
+        "brandColor": "#115D5C"
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "testence-skills",
+  "version": "0.1.29",
+  "description": "Plan and write Python browser tests with pytest and Playwright, investigate failures using Testence evidence and propose repairs that preserve the original checks.",
+  "author": {
+    "name": "kiselas",
+    "url": "https://github.com/kiselas"
+  },
+  "homepage": "https://github.com/kiselas/testence",
+  "repository": "https://github.com/kiselas/testence-plugins",
+  "license": "Apache-2.0",
+  "keywords": [
+    "testence",
+    "pytest",
+    "playwright",
+    "python",
+    "browser-testing",
+    "test-automation",
+    "failure-analysis"
+  ],
+  "displayName": "Testence",
+  "logo": "assets/testence.svg"
+}

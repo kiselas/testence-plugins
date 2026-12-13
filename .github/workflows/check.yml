@@ -1,0 +1,32 @@
+name: Check skills and manifests
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: plugin
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: kiselas/testence
+          ref: b500e9e24de474cf96755aae372ce96f97a09848
+          path: upstream
+          persist-credentials: false
+      - name: Compare packaged skills and license
+        run: |
+          diff -r upstream/src/testence/agent/skills plugin/skills
+          cmp upstream/LICENSE plugin/LICENSE
+          cd plugin
+          python .github/check.py
+          test "$(jq -r .version plugin.json)" = "$(jq -r .version ../upstream/src/testence/agent/skill-pack.json)"
+      - name: Check the Agent Skills spec and references
+        run: |
+          npm install --prefix "$RUNNER_TEMP/lint" --ignore-scripts --no-audit --no-fund @microsoft/vally@0.20.0
+          cp plugin/.github/lint.mjs "$RUNNER_TEMP/lint/"
+          node "$RUNNER_TEMP/lint/lint.mjs" "$GITHUB_WORKSPACE/plugin"

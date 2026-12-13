@@ -1,0 +1,16 @@
+{
+  "name": "testence",
+  "metadata": {"description": "Browser testing skills for pytest and Playwright projects."},
+  "owner": {
+    "name": "kiselas",
+    "url": "https://github.com/kiselas"
+  },
+  "plugins": [
+    {
+      "name": "testence-skills",
+      "source": "./",
+      "description": "Plan and write Python browser tests with pytest and Playwright, investigate failures using Testence evidence and propose repairs that preserve the original checks.",
+      "version": "0.1.29"
+    }
+  ]
+}
